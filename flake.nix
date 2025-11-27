@@ -11,9 +11,9 @@
         pkgs = nixpkgs.legacyPackages.${system};
         craneLib = crane.mkLib pkgs;
       in
-    {
-      packages.default = craneLib.buildPackage {
-        src = craneLib.cleanCargoSource ./.;
-      };
-    });
+      {
+        packages.default = craneLib.buildPackage {
+          src = craneLib.cleanCargoSource ./.;
+        };
+      });
 }
