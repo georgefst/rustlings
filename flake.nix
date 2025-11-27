@@ -8,9 +8,6 @@
     let
       pkgs = nixpkgs.legacyPackages.${system};
       craneLib = crane.mkLib pkgs;
-      rustlingsCurrent = ''
-        awk 'BEGIN{RS=""} NR==2' .rustlings-state.txt
-      '';
     in
     {
       packages.default = craneLib.buildPackage {
@@ -19,12 +16,8 @@
       devShells.default = craneLib.devShell {
         packages = with pkgs; [
           rustlings
-          (writeShellScriptBin "commit-begin" ''
-            git commit -m "Start '$(${rustlingsCurrent})'"
-          '')
-          (writeShellScriptBin "commit-end" ''
-            X=$(${rustlingsCurrent})
-            git commit -m "Complete '$(${rustlingsCurrent})'"
+          (writeShellScriptBin "commit" ''
+            git commit -m "Complete '$(cat .rustlings-state.txt | tail -n1)'"
           '')
         ];
       };
