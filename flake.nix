@@ -13,5 +13,10 @@
       packages.default = craneLib.buildPackage {
         src = craneLib.cleanCargoSource ./.;
       };
+      devShells.default = craneLib.devShell {
+        packages = with pkgs; [
+          rustlings
+        ];
+      };
     });
 }
