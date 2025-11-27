@@ -17,6 +17,7 @@
         packages = with pkgs; [
           rustlings
           (writeShellScriptBin "commit" ''
+            git add .
             git commit -m "Complete '$(cat .rustlings-state.txt | tail -n1)'"
           '')
         ];
