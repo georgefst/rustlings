@@ -16,9 +16,15 @@
       devShells.default = craneLib.devShell {
         packages = with pkgs; [
           rustlings
-          (writeShellScriptBin "commit" ''
-            git add .
-            git commit -m "Complete '$(cat .rustlings-state.txt | tail -n1)'"
+          (writeShellScriptBin "rustlings-watch-and-commit" ''
+            while inotifywait -e close .rustlings-state.txt
+            do
+              if [[ -n $(git diff .rustlings-state.txt) ]]
+              then
+                git add .
+                git commit -m "Complete '$(cat .rustlings-state.txt | tail -n1)'"
+              fi
+            done
           '')
         ];
       };
