@@ -29,3 +29,7 @@ mod tests {
         assert_eq!(calculate_price_of_apples(65), 65);
     }
 }
+
+fn calculate_price_of_apples(x: u32) -> u32 {
+    if x > 40 { x } else { x * 2 }
+}
